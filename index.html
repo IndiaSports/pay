@@ -23,14 +23,12 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* main container – premium light card */
     .gateway {
       max-width: 420px;
       width: 100%;
       margin: 0 auto;
     }
 
-    /* back + branding row */
     .nav-top {
       display: flex;
       align-items: center;
@@ -54,6 +52,7 @@
       color: #1e293b;
       text-decoration: none;
       transition: all 0.2s;
+      will-change: transform;
     }
 
     .back-btn:hover {
@@ -72,7 +71,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      background: #1a1f2e;
+      background: #0b1c34;
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       padding: 6px 14px;
@@ -95,15 +94,15 @@
       opacity: 0.95;
     }
 
-    /* main card – classic razorpay light luxury */
     .payment-card {
-      background: #ffffff;
+      background: linear-gradient(145deg, #ffffff 0%, #fdfdfe 100%);
       border-radius: 28px;
       padding: 24px 20px 20px;
       box-shadow: 0 20px 35px -8px rgba(0,0,0,0.07), 0 8px 18px -6px rgba(0,0,0,0.05);
       border: 1px solid rgba(255,255,255,0.6);
       backdrop-filter: blur(2px);
       transition: transform 0.2s;
+      will-change: transform;
     }
 
     .merchant-header {
@@ -139,9 +138,8 @@
       font-weight: 450;
     }
 
-    /* QR section */
     .qr-container {
-      background: #fafcff;
+      background: #ffffff;
       border-radius: 24px;
       padding: 18px 12px 14px;
       margin-bottom: 20px;
@@ -168,6 +166,7 @@
       height: 180px;
       display: block;
       border-radius: 12px;
+      image-rendering: crisp-edges;
     }
 
     .amount-large {
@@ -188,9 +187,10 @@
       display: inline-block;
       font-weight: 500;
       backdrop-filter: blur(4px);
+      max-width: 100%;
+      word-break: break-all;
     }
 
-    /* app icons strip */
     .app-strip {
       display: flex;
       align-items: center;
@@ -210,6 +210,7 @@
       box-shadow: 0 4px 10px rgba(0,0,0,0.02);
       border: 1px solid #eef2f6;
       transition: all 0.15s;
+      will-change: transform;
     }
 
     .app-icon img {
@@ -218,135 +219,92 @@
       object-fit: contain;
     }
 
-    /* UPI intent link */
+    .app-icon:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 12px -4px rgba(0,0,0,0.05);
+      border-color: #cbd5e1;
+    }
+
     #upiLink {
       display: block;
       text-decoration: none;
     }
 
-    /* KILLER CLASSIC BUTTON WITH PIXEL RAIN TEXTURE */
+    /* Optimized button - no lag */
     .button {
       position: relative;
       overflow: hidden;
-      padding: 1.2rem 2.5rem;
+      padding: 1rem 2.5rem;
       border: 0;
       border-radius: 2rem;
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 600;
+      background: #000000;
+      color: #ffffff;
       width: 100%;
       cursor: pointer;
-      transition: all 0.3s ease;
-      letter-spacing: 0.5px;
-      box-shadow: 
-        0 4px 20px rgba(139, 92, 246, 0.4),
-        0 8px 40px rgba(139, 92, 246, 0.2),
-        inset 0 1px 0 rgba(255,255,255,0.3);
-      
-      /* Pixel Rain Texture Background */
-      background-image: url('https://img.freepik.com/free-vector/background-abstract-pixel-rain_23-2148365746.jpg?semt=ais_hybrid&w=740&q=80');
-      background-size: cover;
-      background-position: center;
-      
-      /* Classic dark overlay for readability */
-      background-color: rgba(20, 10, 40, 0.85);
-      background-blend-mode: multiply;
-      
-      /* Border effect */
-      border: 2px solid rgba(167, 139, 250, 0.5);
-    }
-
-    /* Animated gradient overlay */
-    .button::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: linear-gradient(
-        135deg,
-        rgba(139, 92, 246, 0.3) 0%,
-        rgba(236, 72, 153, 0.2) 50%,
-        rgba(139, 92, 246, 0.3) 100%
-      );
-      opacity: 0.7;
-      transition: opacity 0.3s ease;
-    }
-
-    /* Shimmer effect */
-    .button::after {
-      content: "";
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: linear-gradient(
-        45deg,
-        transparent 30%,
-        rgba(255, 255, 255, 0.1) 50%,
-        transparent 70%
-      );
-      transform: translateX(-100%) rotate(45deg);
-      transition: transform 0.6s ease;
-    }
-
-    .button:hover::after {
-      transform: translateX(100%) rotate(45deg);
-    }
-
-    .button:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 
-        0 8px 30px rgba(139, 92, 246, 0.5),
-        0 12px 50px rgba(236, 72, 153, 0.3),
-        inset 0 1px 0 rgba(255,255,255,0.4);
-      border-color: rgba(167, 139, 250, 0.8);
-    }
-
-    .button:active {
-      transform: translateY(0) scale(0.98);
-      box-shadow: 
-        0 2px 15px rgba(139, 92, 246, 0.4),
-        inset 0 2px 5px rgba(0,0,0,0.3);
+      letter-spacing: 0.3px;
+      box-shadow: 0 4px 16px rgba(255, 20, 147, 0.25);
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
     }
 
     .button > p {
       position: relative;
-      z-index: 10;
+      z-index: 3;
       margin: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      color: #ffffff;
-      text-shadow: 
-        0 0 10px rgba(255,255,255,0.5),
-        0 2px 4px rgba(0,0,0,0.5);
-      font-weight: 700;
-      letter-spacing: 0.8px;
+      gap: 8px;
     }
 
-    /* Loading state */
+    .button::before,
+    .button::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 300%;
+      height: 100%;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    .button::before {
+      background: #ff69b4 repeating-linear-gradient(50deg, transparent, transparent 10px, #ff1493 10px, #ff1493 20px);
+      z-index: 1;
+    }
+
+    .button::after {
+      z-index: 2;
+      background: linear-gradient(#ff69b4 30%, transparent 100%);
+    }
+
     .button.loading {
       cursor: wait;
-      animation: pulse-glow 2s ease-in-out infinite;
+      background: #111111;
     }
 
-    @keyframes pulse-glow {
-      0%, 100% {
-        box-shadow: 
-          0 4px 20px rgba(139, 92, 246, 0.4),
-          0 0 30px rgba(139, 92, 246, 0.2);
-      }
-      50% {
-        box-shadow: 
-          0 4px 30px rgba(236, 72, 153, 0.6),
-          0 0 50px rgba(236, 72, 153, 0.4);
-      }
+    .button.loading::before,
+    .button.loading::after {
+      opacity: 1;
     }
 
-    /* auto-open hint */
+    .button.loading::before {
+      animation: loading_49100 0.6s infinite linear;
+    }
+
+    @keyframes loading_49100 {
+      0% { transform: translateX(25px); }
+      100% { transform: translateX(-30px); }
+    }
+
+    .button p svg {
+      color: #ff69b4;
+      filter: drop-shadow(0 0 6px rgba(255, 20, 147, 0.5));
+    }
+
     .auto-timer {
       text-align: center;
       margin-top: 16px;
@@ -357,6 +315,14 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      background: rgba(37, 99, 235, 0.02);
+      padding: 6px 12px;
+      border-radius: 40px;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+      backdrop-filter: blur(4px);
+      border: 1px solid #eef2ff;
     }
 
     .dot-flash {
@@ -393,30 +359,34 @@
       opacity: 0.7;
     }
 
-    /* razorpay subtle watermark */
     .powered {
       display: flex;
       justify-content: center;
       margin-top: 8px;
     }
 
-    /* support link */
     a {
       text-decoration: none;
     }
 
-    /* responsive fine-tune */
+    .back-btn svg {
+      transition: transform 0.15s;
+    }
+
+    .back-btn:hover svg {
+      transform: translateX(-3px);
+    }
+
     @media (max-width: 380px) {
       .payment-card { padding: 18px 14px; }
       .amount-large { font-size: 30px; }
-      .button { font-size: 15px; padding: 1rem 1.5rem; }
+      .button { font-size: 15px; padding: 0.9rem 1.5rem; }
     }
   </style>
 </head>
 <body>
 <div class="gateway">
   
-  <!-- top navigation with back button -->
   <div class="nav-top">
     <a href="/support" class="back-btn" aria-label="Back to support">
       <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -429,7 +399,6 @@
     </div>
   </div>
 
-  <!-- main classic payment card -->
   <div class="payment-card">
     <div class="merchant-header">
       <div class="merchant-name">
@@ -438,29 +407,26 @@
       <div class="pay-sub">Pay securely with any UPI app</div>
     </div>
 
-    <!-- QR + amount -->
     <div class="qr-container">
       <div class="qr-box">
         <div class="qr-img-wrapper">
-          <img id="qrImage" alt="UPI QR Code" crossorigin="anonymous">
+          <img id="qrImage" alt="UPI QR Code" crossorigin="anonymous" loading="eager">
         </div>
         <div class="amount-large" id="amountDisplay">₹100</div>
         <div class="upi-detail" id="upiDisplayText">Kapalitraders@ybl • Siya Queen</div>
       </div>
     </div>
 
-    <!-- popular UPI apps (cosmetic) -->
     <div class="app-strip">
-      <div class="app-icon"><img src="https://play-lh.googleusercontent.com/0dn-CnZkqyLm5PpjdHBrYR9hvnGDNgoLTe8yfrSaPWUx7ZBVGI4C_18-jL06oNCRRCK3=w240-h480-rw" alt="GPay"></div>
-      <div class="app-icon"><img src="https://play-lh.googleusercontent.com/6iyA2zVz5PyyMjK5SIxdUhrb7oh9cYVXJ93q6DZkmx07Er1o90PXYeo6mzL4VC2Gj9s=w240-h480-rw" alt="PhonePe"></div>
-      <div class="app-icon"><img src="https://play-lh.googleusercontent.com/IWU8HM1uQuW8wVrp6XpyOOJXvb_1tDPUDAOfkrl83RZPG9Ww3dCY9X1AV6T1atSvgXc=s48-rw" alt="Paytm"></div>
+      <div class="app-icon"><img src="https://play-lh.googleusercontent.com/0dn-CnZkqyLm5PpjdHBrYR9hvnGDNgoLTe8yfrSaPWUx7ZBVGI4C_18-jL06oNCRRCK3=w240-h480-rw" alt="GPay" loading="lazy"></div>
+      <div class="app-icon"><img src="https://play-lh.googleusercontent.com/6iyA2zVz5PyyMjK5SIxdUhrb7oh9cYVXJ93q6DZkmx07Er1o90PXYeo6mzL4VC2Gj9s=w240-h480-rw" alt="PhonePe" loading="lazy"></div>
+      <div class="app-icon"><img src="https://play-lh.googleusercontent.com/IWU8HM1uQuW8wVrp6XpyOOJXvb_1tDPUDAOfkrl83RZPG9Ww3dCY9X1AV6T1atSvgXc=s48-rw" alt="Paytm" loading="lazy"></div>
     </div>
 
-    <!-- UPI intent link + KILLER CLASSIC BUTTON -->
     <a id="upiLink" href="#">
       <button class="button loading" id="payButton">
         <p>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
           </svg>
           Open UPI App To Pay
@@ -468,13 +434,11 @@
       </button>
     </a>
 
-    <!-- auto-open countdown hint -->
     <div class="auto-timer" id="autoTimerMsg">
       <span class="dot-flash"></span>
       <span id="timerText">Auto‑opening in 3s</span>
     </div>
 
-    <!-- footer secured with SVG lock instead of emoji -->
     <div class="footer-note">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
@@ -495,130 +459,136 @@
   (function(){
     "use strict";
 
-    // ---------- CONFIG ----------
+    // CONFIG
     const UPI_ID = "Kapalitraders@ybl";
     const PAYEE_NAME = "Siya Queen";
     
-    // ---------- PARSE HASH (amount & prefilled message) ----------
+    // Killer hash parser - ultra fast
     function parseHash() {
-      const hash = window.location.hash.substring(1);
-      if (!hash) {
-        return { amount: 100, message: "UPIINTERNET" };
-      }
+      const hash = window.location.hash.slice(1);
+      if (!hash) return { amount: 100, message: "UPIINTERNET" };
       
-      const parts = hash.split('#');
-      let amountPart = parts[0];
-      let messagePart = parts.length > 1 ? parts[1] : null;
+      const sep = hash.indexOf('#');
+      const amountPart = sep === -1 ? hash : hash.slice(0, sep);
+      const messagePart = sep === -1 ? null : hash.slice(sep + 1);
       
-      let parsedAmount = parseInt(amountPart, 10);
-      if (isNaN(parsedAmount) || parsedAmount <= 0) {
-        parsedAmount = 100;
-      }
+      let amount = parseInt(amountPart, 10);
+      if (isNaN(amount) || amount <= 0) amount = 100;
       
-      let message = messagePart !== null ? decodeURIComponent(messagePart) : "UPIINTERNET";
+      let message = messagePart ? decodeURIComponent(messagePart) : "UPIINTERNET";
       if (message.length > 40) message = message.slice(0, 40);
       
-      return { amount: parsedAmount, message: message };
+      return { amount, message };
     }
 
     const { amount, message } = parseHash();
     
-    // ---------- BUILD UPI DEEP LINK ----------
+    // Build UPI link
     const upiLink = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${amount}&tn=${encodeURIComponent(message)}&cu=INR`;
     
-    // ---------- UPDATE UI ----------
-    document.getElementById('amountDisplay').innerText = `₹${amount}`;
-    document.getElementById('upiDisplayText').innerHTML = `${UPI_ID} • ${PAYEE_NAME} ${message ? '• "'+message+'"' : ''}`;
-    
-    // Set QR image
+    // Cache DOM elements
+    const amountDisplay = document.getElementById('amountDisplay');
+    const upiDisplayText = document.getElementById('upiDisplayText');
     const qrImage = document.getElementById('qrImage');
-    const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiLink)}&bgcolor=ffffff&color=0b1c34&format=png&qzone=2`;
-    qrImage.src = qrApiUrl;
-    qrImage.alt = "Scan UPI QR";
-    
-    // Set UPI link
     const upiAnchor = document.getElementById('upiLink');
-    upiAnchor.href = upiLink;
-    
+    const timerText = document.getElementById('timerText');
     const payButton = document.getElementById('payButton');
     
-    // ---------- AUTO OPEN UPI APP AFTER 3 SECONDS ----------
-    let countdown = 3;
-    const timerText = document.getElementById('timerText');
+    // Update UI - batch DOM updates
+    amountDisplay.textContent = `₹${amount}`;
+    upiDisplayText.textContent = `${UPI_ID} • ${PAYEE_NAME}${message ? ` • "${message}"` : ''}`;
+    upiAnchor.href = upiLink;
     
-    function updateTimerUI() {
-      if (countdown > 0) {
-        timerText.innerText = `Auto‑opening in ${countdown}s`;
-      } else {
-        timerText.innerText = `Opening UPI app...`;
-      }
+    // Load QR with cache busting prevention
+    const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiLink)}&bgcolor=ffffff&color=0b1c34&format=png&qzone=2`;
+    
+    // Use requestIdleCallback or setTimeout for non-blocking
+    const loadQR = () => {
+      qrImage.src = qrApiUrl;
+      qrImage.alt = "Scan UPI QR";
+    };
+    
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(loadQR);
+    } else {
+      setTimeout(loadQR, 0);
     }
-    updateTimerUI();
     
-    const interval = setInterval(() => {
-      countdown -= 1;
-      updateTimerUI();
+    // QR fallback
+    qrImage.onerror = () => {
+      qrImage.src = `https://chart.googleapis.com/chart?chs=200x200&cht=qr&chl=${encodeURIComponent(upiLink)}&choe=UTF-8`;
+    };
+    
+    // Killer auto-open logic - no lag
+    let countdown = 3;
+    let interval;
+    let opened = false;
+    
+    const updateTimer = () => {
+      if (countdown > 0) {
+        timerText.textContent = `Auto‑opening in ${countdown}s`;
+      } else {
+        timerText.textContent = 'Opening UPI app...';
+      }
+    };
+    
+    const openUPI = () => {
+      if (opened) return;
+      opened = true;
+      if (interval) clearInterval(interval);
+      
+      // Remove loading class for smooth transition
+      payButton.classList.remove('loading');
+      
+      // Try location first (more reliable), fallback to click
+      try {
+        window.location.href = upiLink;
+      } catch (e) {
+        upiAnchor.click();
+      }
+    };
+    
+    updateTimer();
+    
+    // Start countdown with precise timing
+    interval = setInterval(() => {
+      countdown--;
+      updateTimer();
+      
       if (countdown <= 0) {
         clearInterval(interval);
-        try {
-          upiAnchor.click();
-        } catch (e) {
-          window.location.href = upiLink;
-        }
-        timerText.innerText = `Redirecting...`;
+        openUPI();
       }
     }, 1000);
     
-    // Prevent double open
-    upiAnchor.addEventListener('click', function(e) {
+    // Handle manual click - prevent double open
+    upiAnchor.addEventListener('click', (e) => {
+      if (opened) {
+        e.preventDefault();
+        return;
+      }
       clearInterval(interval);
-      timerText.innerText = `Opening UPI...`;
-      // keep loading style
+      timerText.textContent = 'Opening UPI...';
+      payButton.classList.remove('loading');
+      opened = true;
+    }, { once: true });
+    
+    // Handle page visibility change - pause timer when hidden
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && interval) {
+        // Don't pause, let it continue but slower? Better to just let it run
+      }
     });
     
-    // QR fallback
-    qrImage.onerror = function() {
-      qrImage.src = `https://chart.googleapis.com/chart?chs=200x200&cht=qr&chl=${encodeURIComponent(upiLink)}&choe=UTF-8`;
-    };
-
-    console.log(`✅ UPI Gateway ready | Amount: ₹${amount} | Note: ${message}`);
+    // Preconnect to QR API for speed
+    const preconnect = document.createElement('link');
+    preconnect.rel = 'preconnect';
+    preconnect.href = 'https://api.qrserver.com';
+    document.head.appendChild(preconnect);
+    
+    console.log(`✅ Ready | ₹${amount} | ${message}`);
   })();
 </script>
-
-<!-- extra polish -->
-<style>
-  .payment-card {
-    background: linear-gradient(145deg, #ffffff 0%, #fdfdfe 100%);
-  }
-  .qr-container {
-    background: #ffffff;
-  }
-  .auto-timer {
-    background: rgba(37, 99, 235, 0.02);
-    padding: 6px 12px;
-    border-radius: 40px;
-    width: fit-content;
-    margin-left: auto;
-    margin-right: auto;
-    backdrop-filter: blur(4px);
-    border: 1px solid #eef2ff;
-  }
-  .back-btn svg {
-    transition: transform 0.15s;
-  }
-  .back-btn:hover svg {
-    transform: translateX(-3px);
-  }
-  .app-icon:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 12px -4px rgba(0,0,0,0.05);
-    border-color: #cbd5e1;
-  }
-  /* razorpay dark badge background fix */
-  .secured-badge {
-    background: #0b1c34;
-  }
-</style>
 
 </body>
 </html>
