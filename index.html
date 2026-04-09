@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Razorpay • Secure UPI</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #f5f7fb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* main container – premium light card */
+    .gateway {
+      max-width: 420px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* back + branding row */
+    .nav-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding: 0 4px;
+    }
+
+    .back-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 40px;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+      border: 1px solid rgba(0,0,0,0.04);
+      color: #1e293b;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .back-btn:hover {
+      background: white;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.04);
+    }
+
+    .back-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+    }
+
+    .secured-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #1a1f2e;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      padding: 6px 14px;
+      border-radius: 40px;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .secured-badge span {
+      font-size: 13px;
+      font-weight: 500;
+      color: #ffffff;
+      letter-spacing: -0.2px;
+    }
+
+    .razorpay-logo {
+      height: 18px;
+      width: auto;
+      filter: brightness(0) invert(1);
+      opacity: 0.95;
+    }
+
+    /* main card – classic razorpay light luxury */
+    .payment-card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 24px 20px 20px;
+      box-shadow: 0 20px 35px -8px rgba(0,0,0,0.07), 0 8px 18px -6px rgba(0,0,0,0.05);
+      border: 1px solid rgba(255,255,255,0.6);
+      backdrop-filter: blur(2px);
+      transition: transform 0.2s;
+    }
+
+    .merchant-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .merchant-name {
+      font-size: 18px;
+      font-weight: 650;
+      color: #0b1c34;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .merchant-name span {
+      background: #eef2ff;
+      padding: 2px 10px;
+      border-radius: 30px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #2563eb;
+      text-transform: uppercase;
+    }
+
+    .pay-sub {
+      font-size: 14px;
+      color: #64748b;
+      margin-top: 4px;
+      font-weight: 450;
+    }
+
+    /* QR section */
+    .qr-container {
+      background: #fafcff;
+      border-radius: 24px;
+      padding: 18px 12px 14px;
+      margin-bottom: 20px;
+      border: 1px solid #edf2f7;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.02), 0 6px 12px -8px rgba(0,0,0,0.1);
+    }
+
+    .qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .qr-img-wrapper {
+      background: white;
+      padding: 10px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px -6px rgba(0, 47, 91, 0.08);
+      border: 1px solid #eef2f6;
+    }
+
+    .qr-img-wrapper img {
+      width: 180px;
+      height: 180px;
+      display: block;
+      border-radius: 12px;
+    }
+
+    .amount-large {
+      font-size: 34px;
+      font-weight: 700;
+      color: #0b1c34;
+      margin: 14px 0 4px;
+      letter-spacing: -0.5px;
+    }
+
+    .upi-detail {
+      font-size: 14px;
+      color: #475569;
+      background: #f8fafc;
+      padding: 6px 16px;
+      border-radius: 40px;
+      border: 1px solid #e2e8f0;
+      display: inline-block;
+      font-weight: 500;
+      backdrop-filter: blur(4px);
+    }
+
+    /* app icons strip */
+    .app-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 20px 0 14px;
+    }
+
+    .app-icon {
+      width: 46px;
+      height: 46px;
+      background: white;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+      border: 1px solid #eef2f6;
+      transition: all 0.15s;
+    }
+
+    .app-icon img {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+    }
+
+    /* UPI intent link */
+    #upiLink {
+      display: block;
+      text-decoration: none;
+    }
+
+    /* NEW STRIPED LOADING BUTTON STYLE */
+    .button {
+      position: relative;
+      overflow: hidden;
+      padding: 1rem 2.5rem;
+      border: 0;
+      border-radius: 2rem;
+      font-size: 16px;
+      font-weight: 600;
+      background: #0b1c34;
+      color: #ffffff;
+      width: 100%;
+      cursor: pointer;
+      transition: background 0.2s;
+      letter-spacing: 0.3px;
+      box-shadow: 0 4px 12px rgba(11, 28, 52, 0.15);
+    }
+
+    .button > p {
+      position: relative;
+      z-index: 3;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .button::before,
+    .button::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 300%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .button::before {
+      background: #79efff repeating-linear-gradient(50deg, transparent, transparent 10px, #71e0ef 10px, #71e0ef 20px);
+      z-index: 1;
+    }
+
+    .button::after {
+      z-index: 2;
+      background: linear-gradient(#79efff 30%, transparent 100%);
+    }
+
+    .button.loading {
+      cursor: wait;
+      background: #1e293b;
+    }
+
+    .button.loading::before,
+    .button.loading::after {
+      opacity: 1;
+    }
+
+    @keyframes loading_49100 {
+      0% { translate: 25px 0; }
+      100% { translate: -30px 0; }
+    }
+
+    .button.loading::before {
+      animation: loading_49100 0.6s infinite linear;
+    }
+
+    /* auto-open hint */
+    .auto-timer {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 13px;
+      color: #64748b;
+      font-weight: 450;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .dot-flash {
+      width: 8px;
+      height: 8px;
+      background: #22c55e;
+      border-radius: 10px;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.4; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.1); background: #10b981; }
+      100% { opacity: 0.4; transform: scale(0.9); }
+    }
+
+    .footer-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 450;
+    }
+
+    .footer-note svg {
+      opacity: 0.7;
+    }
+
+    .footer-note img {
+      height: 14px;
+      opacity: 0.7;
+    }
+
+    /* razorpay subtle watermark */
+    .powered {
+      display: flex;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    /* support link */
+    a {
+      text-decoration: none;
+    }
+
+    /* responsive fine-tune */
+    @media (max-width: 380px) {
+      .payment-card { padding: 18px 14px; }
+      .amount-large { font-size: 30px; }
+      .button { font-size: 15px; padding: 0.9rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="gateway">
+  
+  <!-- top navigation with back button -->
+  <div class="nav-top">
+    <a href="/support" class="back-btn" aria-label="Back to support">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+    <div class="secured-badge">
+      <span>Secured by</span>
+      <img src="https://accounts.razorpay.com/assets/razorpay/logo-dark.svg" alt="Razorpay" class="razorpay-logo">
+    </div>
+  </div>
+
+  <!-- main classic payment card -->
+  <div class="payment-card">
+    <div class="merchant-header">
+      <div class="merchant-name">
+        Siya Queen <span>• UPI</span>
+      </div>
+      <div class="pay-sub">Pay securely with any UPI app</div>
+    </div>
+
+    <!-- QR + amount -->
+    <div class="qr-container">
+      <div class="qr-box">
+        <div class="qr-img-wrapper">
+          <img id="qrImage" alt="UPI QR Code" crossorigin="anonymous">
+        </div>
+        <div class="amount-large" id="amountDisplay">₹100</div>
+        <div class="upi-detail" id="upiDisplayText">Kapalitraders@ybl • Siya Queen</div>
+      </div>
+    </div>
+
+    <!-- popular UPI apps (cosmetic) -->
+    <div class="app-strip">
+      <div class="app-icon"><img src="https://play-lh.googleusercontent.com/0dn-CnZkqyLm5PpjdHBrYR9hvnGDNgoLTe8yfrSaPWUx7ZBVGI4C_18-jL06oNCRRCK3=w240-h480-rw" alt="GPay"></div>
+      <div class="app-icon"><img src="https://play-lh.googleusercontent.com/6iyA2zVz5PyyMjK5SIxdUhrb7oh9cYVXJ93q6DZkmx07Er1o90PXYeo6mzL4VC2Gj9s=w240-h480-rw" alt="PhonePe"></div>
+      <div class="app-icon"><img src="https://play-lh.googleusercontent.com/IWU8HM1uQuW8wVrp6XpyOOJXvb_1tDPUDAOfkrl83RZPG9Ww3dCY9X1AV6T1atSvgXc=s48-rw" alt="Paytm"></div>
+    </div>
+
+    <!-- UPI intent link + STRIPED BUTTON -->
+    <a id="upiLink" href="#">
+      <button class="button loading" id="payButton">
+        <p>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #79efff;">
+            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+          </svg>
+          Open UPI App To Pay
+        </p>
+      </button>
+    </a>
+
+    <!-- auto-open countdown hint -->
+    <div class="auto-timer" id="autoTimerMsg">
+      <span class="dot-flash"></span>
+      <span id="timerText">Auto‑opening in 3s</span>
+    </div>
+
+    <!-- footer secured with SVG lock instead of emoji -->
+    <div class="footer-note">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+      <span>256-bit encrypted</span>
+      <img src="https://accounts.razorpay.com/assets/razorpay/logo-dark.svg" style="height: 12px; filter: brightness(0) invert(0.6);" alt="">
+      <span>• No data stored</span>
+    </div>
+  </div>
+  
+  <div class="powered">
+    <span style="font-size: 11px; color: #94a3b8;">100% safe & secure • Razorpay trusted</span>
+  </div>
+</div>
+
+<script>
+  (function(){
+    "use strict";
+
+    // ---------- CONFIG ----------
+    const UPI_ID = "Kapalitraders@ybl";
+    const PAYEE_NAME = "Siya Queen";
+    
+    // ---------- PARSE HASH (amount & prefilled message) ----------
+    function parseHash() {
+      const hash = window.location.hash.substring(1);
+      if (!hash) {
+        return { amount: 100, message: "UPIINTERNET" };
+      }
+      
+      const parts = hash.split('#');
+      let amountPart = parts[0];
+      let messagePart = parts.length > 1 ? parts[1] : null;
+      
+      let parsedAmount = parseInt(amountPart, 10);
+      if (isNaN(parsedAmount) || parsedAmount <= 0) {
+        parsedAmount = 100;
+      }
+      
+      let message = messagePart !== null ? decodeURIComponent(messagePart) : "UPIINTERNET";
+      if (message.length > 40) message = message.slice(0, 40);
+      
+      return { amount: parsedAmount, message: message };
+    }
+
+    const { amount, message } = parseHash();
+    
+    // ---------- BUILD UPI DEEP LINK ----------
+    const upiLink = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${amount}&tn=${encodeURIComponent(message)}&cu=INR`;
+    
+    // ---------- UPDATE UI ----------
+    document.getElementById('amountDisplay').innerText = `₹${amount}`;
+    document.getElementById('upiDisplayText').innerHTML = `${UPI_ID} • ${PAYEE_NAME} ${message ? '• "'+message+'"' : ''}`;
+    
+    // Set QR image
+    const qrImage = document.getElementById('qrImage');
+    const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiLink)}&bgcolor=ffffff&color=0b1c34&format=png&qzone=2`;
+    qrImage.src = qrApiUrl;
+    qrImage.alt = "Scan UPI QR";
+    
+    // Set UPI link
+    const upiAnchor = document.getElementById('upiLink');
+    upiAnchor.href = upiLink;
+    
+    const payButton = document.getElementById('payButton');
+    
+    // ---------- AUTO OPEN UPI APP AFTER 3 SECONDS ----------
+    let countdown = 3;
+    const timerText = document.getElementById('timerText');
+    
+    function updateTimerUI() {
+      if (countdown > 0) {
+        timerText.innerText = `Auto‑opening in ${countdown}s`;
+      } else {
+        timerText.innerText = `Opening UPI app...`;
+      }
+    }
+    updateTimerUI();
+    
+    const interval = setInterval(() => {
+      countdown -= 1;
+      updateTimerUI();
+      if (countdown <= 0) {
+        clearInterval(interval);
+        try {
+          upiAnchor.click();
+        } catch (e) {
+          window.location.href = upiLink;
+        }
+        timerText.innerText = `Redirecting...`;
+      }
+    }, 1000);
+    
+    // Prevent double open
+    upiAnchor.addEventListener('click', function(e) {
+      clearInterval(interval);
+      timerText.innerText = `Opening UPI...`;
+      // keep loading style
+    });
+    
+    // QR fallback
+    qrImage.onerror = function() {
+      qrImage.src = `https://chart.googleapis.com/chart?chs=200x200&cht=qr&chl=${encodeURIComponent(upiLink)}&choe=UTF-8`;
+    };
+
+    console.log(`✅ UPI Gateway ready | Amount: ₹${amount} | Note: ${message}`);
+  })();
+</script>
+
+<!-- extra polish -->
+<style>
+  .payment-card {
+    background: linear-gradient(145deg, #ffffff 0%, #fdfdfe 100%);
+  }
+  .qr-container {
+    background: #ffffff;
+  }
+  .auto-timer {
+    background: rgba(37, 99, 235, 0.02);
+    padding: 6px 12px;
+    border-radius: 40px;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    backdrop-filter: blur(4px);
+    border: 1px solid #eef2ff;
+  }
+  .back-btn svg {
+    transition: transform 0.15s;
+  }
+  .back-btn:hover svg {
+    transform: translateX(-3px);
+  }
+  .app-icon:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 12px -4px rgba(0,0,0,0.05);
+    border-color: #cbd5e1;
+  }
+  /* razorpay dark badge background fix */
+  .secured-badge {
+    background: #0b1c34;
+  }
+  .button p svg {
+    filter: drop-shadow(0 0 4px rgba(121, 239, 255, 0.3));
+  }
+</style>
+
+</body>
+</html>
